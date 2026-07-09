@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f3e9"><title>好友拜访 · 社交互动影游</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div id="configModal" class="config-modal" role="dialog" aria-modal="true" aria-labelledby="configTitle">
+  <form id="configForm" class="config-card">
+    <div class="config-icon">✦</div><em>开始前的小设置</em>
+    <h1 id="configTitle">连接 AI 分析</h1>
+    <p class="config-lead">填写接口信息可获得 AI 个性化反馈；API Key 留空则使用本地演示模式。</p>
+    <label class="config-field"><span>API Key <small>选填</small></span><input id="apiKeyInput" type="password" autocomplete="off" placeholder="留空进入演示模式"></label>
+    <label class="config-field"><span>Base URL</span><input id="baseUrlInput" type="url" value="https://api.deepseek.com" required></label>
+    <label class="config-field"><span>Model</span><input id="modelInput" type="text" value="deepseek-v4-flash" required></label>
+    <p id="configError" class="config-error" role="alert"></p>
+    <button class="primary config-submit" type="submit">确认并进入 <span>→</span></button>
+    <p class="privacy-note">🔒 Key 仅保存在当前页面内存中，刷新或关闭页面后即清除。</p>
+  </form>
+</div>
+<main class="shell">
+<header><a class="brand" href="#"><b>友</b><span><strong>好友拜访</strong><small>社交互动影游</small></span></a><div class="tools"><button id="modeBadge" class="badge mode-button" type="button" title="重新设置 API"><i></i>等待配置</button><button id="soundButton" aria-label="声音">🔊</button><button id="restartButton" aria-label="重新开始">↻</button></div></header>
+<section class="progress"><div><span id="chapterLabel">第 1 幕 · 门铃响了</span><span id="progressLabel">1 / 4</span></div><p><i id="progressBar"></i></p></section>
+<section class="game"><div class="stage"><video id="storyVideo" playsinline preload="auto"></video><div class="shade"></div>
+<div id="introOverlay" class="intro"><div><span class="wave">👋</span><em>互动故事</em><h1>今天，小美来拜访小杰</h1><p>在关键时刻帮小杰想一想，该说什么、做什么。</p><button id="startButton" class="primary">开始故事 <span>→</span></button></div></div>
+<div id="loadingOverlay" class="loading hidden"><span></span><p>正在理解你的想法…</p></div>
+<div id="promptOverlay" class="prompt hidden"><div class="prompt-card"><div class="bubble">💬</div><em>轮到你来帮忙</em><h2 id="questionText"></h2><p id="questionHint" class="hint"></p><label class="answer"><textarea id="answerInput" maxlength="160" rows="3" placeholder="例如：小杰笑着说……"></textarea><small id="charCount">0 / 160</small></label><div id="quickIdeas" class="chips"></div><p id="inputError" class="error"></p><button id="submitButton" class="primary">就这样做 <span>→</span></button></div></div>
+<div id="feedbackToast" class="toast hidden"><span id="feedbackIcon">✨</span><div><strong id="feedbackTitle"></strong><p id="feedbackText"></p></div></div></div>
+<div class="caption"><span>杰</span><div><strong id="captionSpeaker">旁白</strong><p id="captionText">准备好了吗？一起帮助小杰完成今天的拜访吧。</p></div></div></section>
+<section id="resultPanel" class="results hidden"><div class="result-head"><div class="medal">🌟</div><em>本次社交练习完成</em><h2 id="resultHeading"></h2><p id="resultSummary"></p><div id="scoreRing" class="score"><strong id="finalScore">0</strong><small>分</small></div></div><div class="result-grid"><article><span class="ri mint">💚</span><div><h3>做得很棒</h3><p id="strengthText"></p></div></article><article><span class="ri sun">💡</span><div><h3>下次可以试试</h3><p id="adviceText"></p></div></article><article class="wide"><span class="ri lilac">🌈</span><div><h3>送给你的话</h3><p id="encouragementText"></p></div></article></div><button id="playAgainButton" class="primary again">再玩一次 ↻</button></section>
+<footer><span>每一种表达都值得被认真倾听</span><span>本练习不替代专业评估</span></footer></main><script src="app.js"></script></body></html>
